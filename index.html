@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>YD Home Electronics | NFC Business Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 25%, #0a1a22, #030c12);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      position: relative;
+    }
+
+    /* subtle tech grid */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(rgba(0, 255, 200, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .page {
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      animation: fadeSlide 0.45s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* premium glass card */
+    .glass-card {
+      background: rgba(12, 28, 35, 0.82);
+      backdrop-filter: blur(16px);
+      border-radius: 56px;
+      box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(70, 230, 200, 0.3);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 45px 85px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(90, 255, 220, 0.5);
+    }
+
+    /* NFC Header */
+    .nfc-header {
+      background: linear-gradient(135deg, #0b434f, #05212b);
+      padding: 32px 24px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-icon {
+      font-size: 3.2rem;
+      background: rgba(255,255,240,0.1);
+      width: 85px;
+      height: 85px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 16px;
+      border: 1px solid #3ce0c6;
+    }
+
+    .brand-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFFFFF, #b0ffe8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .contact-list {
+      padding: 26px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 20px;
+      border-radius: 80px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(60, 224, 198, 0.3);
+      transition: 0.2s;
+    }
+
+    .contact-row:hover {
+      background: rgba(60, 224, 198, 0.12);
+      border-color: #3ce0c6;
+    }
+
+    .icon-badge {
+      background: #1a5f66;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .info {
+      flex: 1;
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #9ad7e6;
+    }
+
+    .info-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f0fcff;
+    }
+
+    .info-value a {
+      color: #f0fcff;
+      text-decoration: none;
+    }
+
+    .info-value a:hover {
+      color: #6effe0;
+      text-decoration: underline;
+    }
+
+    .nfc-tag {
+      background: rgba(0, 30, 35, 0.7);
+      margin: 8px 22px 18px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #b7f0ea;
+    }
+
+    .pulse-led {
+      width: 12px;
+      height: 12px;
+      background: #2effce;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #2effce;
+      animation: pulseAnim 1.2s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0% { opacity: 0.5; transform: scale(0.8);}
+      100% { opacity: 1; transform: scale(1.2);}
+    }
+
+    .btn-explore {
+      background: linear-gradient(95deg, #1c9c84, #0b6b6b);
+      margin: 12px 22px 28px;
+      padding: 16px;
+      text-align: center;
+      border-radius: 100px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      width: calc(100% - 44px);
+      box-shadow: 0 12px 22px rgba(0,0,0,0.3);
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-explore i {
+      margin-right: 10px;
+    }
+
+    .btn-explore:hover {
+      background: linear-gradient(95deg, #2bbd9f, #14887a);
+      transform: scale(0.97);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      padding: 18px;
+      color: #87b9b0;
+      border-top: 1px solid rgba(60, 224, 198, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NFC INTERFACE (YD Home Electronics - GM Dinir) ========= -->
+<div id="nfcPage" class="page">
+  <div class="glass-card">
+    <div class="nfc-header">
+      <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+      <div class="brand-name">YD HOME ELECTRONICS</div>
+      <div style="font-size: 0.75rem; margin-top: 8px; color: #99e2d6;"><i class="fas fa-nfc-symbol"></i> NFC Digital Card</div>
+    </div>
+
+    <div class="contact-list">
+      <div class="contact-row">
+        <div class="icon-badge"><i class="fas fa-user-tie"></i></div>
+        <div class="info">
+          <div class="info-label">GENERAL MANAGER</div>
+          <div class="info-value">Dinir</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="icon-badge"><i class="fas fa-phone-alt"></i></div>
+        <div class="info">
+          <div class="info-label">PHONE</div>
+          <div class="info-value"><a href="tel:0911201662">0911 201 662</a></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="icon-badge"><i class="fas fa-envelope"></i></div>
+        <div class="info">
+          <div class="info-label">EMAIL</div>
+          <div class="info-value"><a href="mailto:dinir@yd.com">dinir@yd.com</a></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="icon-badge"><i class="fab fa-whatsapp"></i></div>
+        <div class="info">
+          <div class="info-label">WHATSAPP</div>
+          <div class="info-value"><a href="https://wa.me/91911201662?text=Hello%20Mr.%20Dinir%2C%20I%27m%20interested%20in%20YD%20appliances" target="_blank">Chat on WhatsApp</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nfc-tag">
+      <span><i class="fas fa-tap"></i> NFC ready · Tap to share contact</span>
+      <span class="pulse-led"></span>
+    </div>
+
+    <!-- This link redirects to the standalone landing page (landing_page.html) -->
+    <a href="landing_page.html" id="redirectToYdCom" class="btn-explore"><i class="fas fa-globe"></i> VISIT YD.COM OFFICIAL STORE →</a>
+    <footer><i class="fas fa-id-card"></i> YD Home Electronics — Innovation & reliability</footer>
+  </div>
+</div>
+
+<script>
+  console.log('YD Home Electronics NFC Card — Click the button to visit yd.com landing page');
+</script>
+</body>
+</html>

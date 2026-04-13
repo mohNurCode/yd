@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>YD.com | Premium Home Appliances – Fridges, Washers, Ovens & More</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fc;
+      color: #111827;
+      scroll-behavior: smooth;
+    }
+
+    /* animated background gradient */
+    .bg-gradient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(0, 200, 180, 0.08), rgba(0, 40, 45, 0.02));
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* custom container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0b5e5e, #1a8f7a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #5c6f87;
+      display: block;
+    }
+
+    .contact-header {
+      display: flex;
+      gap: 28px;
+      background: white;
+      padding: 8px 20px;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #e2edf2;
+    }
+
+    .contact-header a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1f6e6e;
+      transition: 0.2s;
+    }
+
+    .contact-header a i {
+      margin-right: 8px;
+    }
+
+    .contact-header a:hover {
+      color: #0d4a4a;
+      transform: translateY(-2px);
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 0 32px;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      background: #ffedd5;
+      color: #b45309;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(145deg, #0a2f2f, #126e5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #2c3e4e;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .stat {
+      font-weight: 700;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0f6b5e;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #0f6b5e, #1a8f7a);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 10px 20px rgba(15, 107, 94, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(95deg, #0e5a4f, #127a67);
+      transform: scale(0.97);
+    }
+
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-image i {
+      font-size: 12rem;
+      color: #1a8f7a;
+      filter: drop-shadow(0 20px 25px rgba(0,0,0,0.1));
+    }
+
+    /* section title */
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 60px 0 30px;
+      color: #0a2f2f;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #5c6f87;
+      margin-bottom: 40px;
+    }
+
+    /* product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+      margin: 20px 0 50px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eef2f6;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 40px rgba(0, 0, 0, 0.12);
+      border-color: #cbe5e0;
+    }
+
+    .product-img {
+      background: #f1f9f7;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .product-img i {
+      font-size: 4rem;
+      color: #1f7b6e;
+    }
+
+    .product-info {
+      padding: 24px 22px 28px;
+    }
+
+    .product-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      color: #5b6e8c;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .current-price {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #1e6f5c;
+    }
+
+    .old-price {
+      font-size: 0.95rem;
+      text-decoration: line-through;
+      color: #9aaebf;
+    }
+
+    .discount {
+      background: #ffede3;
+      color: #e25822;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .btn-shop {
+      width: 100%;
+      background: #0f2c38;
+      border: none;
+      padding: 12px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-shop:hover {
+      background: #1e6f5c;
+      transform: scale(0.98);
+    }
+
+    /* banner flash */
+    .flash-banner {
+      background: linear-gradient(125deg, #0f5e54, #1a8572);
+      border-radius: 60px;
+      padding: 28px 32px;
+      margin: 40px 0 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: white;
+    }
+
+    .flash-banner h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+    }
+
+    .flash-banner p {
+      opacity: 0.9;
+    }
+
+    /* manager spotlight */
+    .manager-section {
+      background: white;
+      border-radius: 60px;
+      padding: 40px 32px;
+      margin: 50px 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.04);
+      border: 1px solid #e1f0ec;
+    }
+
+    .manager-info h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #1e6f5c;
+    }
+
+    .manager-info h2 {
+      font-size: 2rem;
+      margin: 8px 0 12px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      background: #f0f7f5;
+      padding: 10px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #1a5f5a;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-btn:hover {
+      background: #e0f0ec;
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 32px 0 40px;
+      border-top: 1px solid #e2edf2;
+      color: #5c6f87;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 780px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+
+<div class="container">
+  <!-- navigation -->
+  <div class="navbar">
+    <div class="logo">
+      <h1>yd.com</h1>
+      <span>smart home electronics · since 2018</span>
+    </div>
+    <div class="contact-header">
+      <a href="tel:0911201662"><i class="fas fa-phone-alt"></i> 0911 201 662</a>
+      <a href="mailto:dinir@yd.com"><i class="fas fa-envelope"></i> dinir@yd.com</a>
+      <a href="https://wa.me/91911201662?text=Hello%20YD%20team!" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-bolt"></i> MEGA SALE LIVE</div>
+      <h1>Upgrade your home with <span style="color:#1a8f7a;">smart appliances</span></h1>
+      <p>Fridges, washing machines, smart ovens, and more — up to 45% OFF. Free delivery & 2-year warranty.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-number">15k+</span><br>Happy Homes</div>
+        <div class="stat"><span class="stat-number">98%</span><br>Energy Efficient</div>
+      </div>
+      <button class="btn-primary" id="shopNowBtn"><i class="fas fa-tag"></i> Shop Sale Now</button>
+    </div>
+    <div class="hero-image">
+      <i class="fas fa-microchip"></i>
+    </div>
+  </div>
+
+  <!-- flash sale banner -->
+  <div class="flash-banner">
+    <div>
+      <h3><i class="fas fa-fire"></i> FLASH OFFER</h3>
+      <p>Extra 10% off on orders above $400 — auto applied at checkout</p>
+    </div>
+    <div>
+      <span style="background: #ffb347; padding: 8px 22px; border-radius: 60px; font-weight:800;">⏱️ Limited time</span>
+    </div>
+  </div>
+
+  <!-- product section: fridges, washing machines, ovens + more -->
+  <div class="section-title">🔥 Premium Home Appliances</div>
+  <div class="section-sub">Innovative design, AI-powered efficiency, unbeatable prices</div>
+
+  <div class="product-grid" id="productsGrid">
+    <!-- Fridge -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-thermometer-half"></i></div>
+      <div class="product-info">
+        <div class="product-title">Smart French Door Fridge</div>
+        <div class="product-desc">620L · Wi-Fi enabled · No Frost · Energy A++ · Multi-air flow</div>
+        <div class="price-row"><span class="current-price">$749</span><span class="old-price">$1,299</span><span class="discount">-42%</span></div>
+        <button class="btn-shop" data-name="Smart French Door Fridge">Buy Now →</button>
+      </div>
+    </div>
+    <!-- Washing Machine -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-jug-detergent"></i></div>
+      <div class="product-info">
+        <div class="product-title">AI Eco Wash Machine</div>
+        <div class="product-desc">9kg · Inverter Motor · Steam Hygiene · 1400 RPM · Silent Drive</div>
+        <div class="price-row"><span class="current-price">$499</span><span class="old-price">$849</span><span class="discount">-41%</span></div>
+        <button class="btn-shop" data-name="AI Eco Wash Machine">Buy Now →</button>
+      </div>
+    </div>
+    <!-- Oven -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-oven"></i></div>
+      <div class="product-info">
+        <div class="product-title">Smart Convection Oven</div>
+        <div class="product-desc">77L · Air Fry & Roast · Pyrolytic Cleaning · Touchscreen</div>
+        <div class="price-row"><span class="current-price">$359</span><span class="old-price">$649</span><span class="discount">-44%</span></div>
+        <button class="btn-shop" data-name="Smart Convection Oven">Buy Now →</button>
+      </div>
+    </div>
+    <!-- Dishwasher (extra) -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-water"></i></div>
+      <div class="product-info">
+        <div class="product-title">UltraSilence Dishwasher</div>
+        <div class="product-desc">14 place settings · Auto sensor · Eco dry · 44dB</div>
+        <div class="price-row"><span class="current-price">$449</span><span class="old-price">$699</span><span class="discount">-35%</span></div>
+        <button class="btn-shop" data-name="UltraSilence Dishwasher">Buy Now →</button>
+      </div>
+    </div>
+    <!-- Microwave + Grill -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-microwave"></i></div>
+      <div class="product-info">
+        <div class="product-title">Digital Microwave Oven</div>
+        <div class="product-desc">32L · Grill Combo · Inverter tech · 10 power levels</div>
+        <div class="price-row"><span class="current-price">$169</span><span class="old-price">$299</span><span class="discount">-43%</span></div>
+        <button class="btn-shop" data-name="Digital Microwave Oven">Buy Now →</button>
+      </div>
+    </div>
+    <!-- Robot Vacuum Cleaner -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-robot"></i></div>
+      <div class="product-info">
+        <div class="product-title">Smart Robot Vacuum</div>
+        <div class="product-desc">LDS Navigation · 3000Pa Suction · Self-Charging · App control</div>
+        <div class="price-row"><span class="current-price">$279</span><span class="old-price">$499</span><span class="discount">-44%</span></div>
+        <button class="btn-shop" data-name="Smart Robot Vacuum">Buy Now →</button>
+      </div>
+    </div>
+    <!-- Air purifier extra home appliance -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-wind"></i></div>
+      <div class="product-info">
+        <div class="product-title">HEPA Smart Air Purifier</div>
+        <div class="product-desc">Covers 500 sq ft · PM2.5 sensor · Whisper quiet</div>
+        <div class="price-row"><span class="current-price">$199</span><span class="old-price">$329</span><span class="discount">-39%</span></div>
+        <button class="btn-shop" data-name="HEPA Smart Air Purifier">Buy Now →</button>
+      </div>
+    </div>
+    <!-- Induction Cooktop -->
+    <div class="product-card">
+      <div class="product-img"><i class="fas fa-cooktop"></i></div>
+      <div class="product-info">
+        <div class="product-title">Smart Induction Cooktop</div>
+        <div class="product-desc">4 zones · Touch control · Boost function · Child lock</div>
+        <div class="price-row"><span class="current-price">$289</span><span class="old-price">$479</span><span class="discount">-39%</span></div>
+        <button class="btn-shop" data-name="Smart Induction Cooktop">Buy Now →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- General Manager spotlight - Dinir direct contact -->
+  <div class="manager-section">
+    <div class="manager-info">
+      <h4><i class="fas fa-crown"></i> General Manager</h4>
+      <h2>Dinir</h2>
+      <p style="margin-bottom: 18px;">Your trusted expert in home electronics. Need a custom quote or assistance? Reach out directly.</p>
+      <div class="contact-buttons">
+        <a href="tel:0911201662" class="contact-btn"><i class="fas fa-phone-alt"></i> Call 0911 201 662</a>
+        <a href="mailto:dinir@yd.com" class="contact-btn"><i class="fas fa-envelope"></i> dinir@yd.com</a>
+        <a href="https://wa.me/91911201662?text=Hello%20Mr.%20Dinir%2C%20I%20need%20assistance%20with%20appliances" target="_blank" class="contact-btn"><i class="fab fa-whatsapp"></i> WhatsApp Dinir</a>
+      </div>
+    </div>
+    <div style="font-size: 4rem; opacity: 0.8;"><i class="fas fa-id-card"></i></div>
+  </div>
+
+  <footer>
+    <p><i class="fas fa-truck-fast"></i> Free shipping on orders over $100 | 2-year warranty on all electronics | 30-day return policy</p>
+    <p style="margin-top: 12px;">© 2025 yd.com — YD Home Electronics. Innovation for smarter living. Fridges, Washing Machines, Ovens, and more.</p>
+    <p><i class="fas fa-microchip"></i> Smart home solutions since 2018</p>
+  </footer>
+</div>
+
+<script>
+  // Smooth scroll to products when "Shop Sale Now" is clicked
+  const shopBtn = document.getElementById('shopNowBtn');
+  if (shopBtn) {
+    shopBtn.addEventListener('click', () => {
+      const productSection = document.querySelector('.product-grid');
+      if (productSection) {
+        productSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  // All "Buy Now" buttons simulate purchase intent with product name
+  const buyButtons = document.querySelectorAll('.btn-shop');
+  buyButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const productName = btn.getAttribute('data-name') || 'this amazing appliance';
+      alert(`🎉 Thank you for choosing ${productName}!\n\nSale price reserved. Contact General Manager Dinir at 0911201662 or complete your order via our secure checkout.\nLimited stock — grab your deal!`);
+    });
+  });
+
+  // Optional: handle any other interactive elements
+  console.log("YD.com landing page fully loaded — premium home appliances, fridges, washers, ovens.");
+</script>
+</body>
+</html>
